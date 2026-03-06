@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Catch The Coin Game</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-6585291829495074"
+crossorigin="anonymous"></script>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+background:#111;
+color:white;
+}
+
+#game{
+width:300px;
+height:400px;
+background:#222;
+margin:auto;
+position:relative;
+overflow:hidden;
+border:2px solid white;
+}
+
+#player{
+width:60px;
+height:20px;
+background:lime;
+position:absolute;
+bottom:10px;
+left:120px;
+}
+
+.coin{
+width:20px;
+height:20px;
+background:gold;
+border-radius:50%;
+position:absolute;
+top:0;
+}
+
+#ad{
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Catch The Coin</h1>
+<p>Score: <span id="score">0</span></p>
+
+<div id="game">
+<div id="player"></div>
+</div>
+
+<!-- Banner Ad -->
+<div id="ad">
+
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-app-pub-6585291829495074"
+data-ad-slot="6738962141"
+data-ad-format="auto"
+data-full-width-responsive="true"></ins>
+
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+</div>
+
+<script>
+
+let player = document.getElementById("player");
+let game = document.getElementById("game");
+let score = 0;
+
+document.addEventListener("mousemove",function(e){
+let x = e.clientX - game.offsetLeft;
+player.style.left = x + "px";
+});
+
+function createCoin(){
+
+let coin = document.createElement("div");
+coin.classList.add("coin");
+
+coin.style.left = Math.random()*280 + "px";
+game.appendChild(coin);
+
+let fall = setInterval(function(){
+
+coin.style.top = coin.offsetTop + 4 + "px";
+
+if(coin.offsetTop > 380){
+coin.remove();
+clearInterval(fall);
+}
+
+let coinRect = coin.getBoundingClientRect();
+let playerRect = player.getBoundingClientRect();
+
+if(
+coinRect.bottom >= playerRect.top &&
+coinRect.left <= playerRect.right &&
+coinRect.right >= playerRect.left
+){
+score++;
+document.getElementById("score").innerText = score;
+coin.remove();
+clearInterval(fall);
+}
+
+},30)
+
+}
+
+setInterval(createCoin,1000)
+
+</script>
+
+</body>
+</html>
